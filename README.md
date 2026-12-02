@@ -5,6 +5,7 @@ All IMECO dashboards in one site, each as its own section, plus a full-screen TV
 | Dashboard | Route | TV route | Data source |
 |---|---|---|---|
 | Sales Mission Control | `/sales`, `/sales/growth` | `/tv/sales` (rotates the two views every 2 min) | Google Sheets (DSR workbook) |
+| Marketing Spent | `/marketing`, `/marketing/matrix` | `/tv/marketing` | Google Sheets (`MARKETING SPENT - ADS`) |
 | Price Tracker | `/prices`, `/prices/<tab>` | `/tv/prices` | Supabase (PostgREST, read-only anon key) |
 | B2B Billing | `/billing` | `/tv/billing` | Google Sheets |
 | Marketplace Dispatch | `/dispatch` | `/tv/dispatch` | Google Sheets (Outbound Tracker) |

@@ -280,6 +280,19 @@ export function Home() {
         to: '/sales',
       },
       {
+        id: 'marketing-roi-check',
+        severity: 'watch',
+        weight: 28,
+        dashboardId: 'marketing',
+        dashboardLabel: 'Marketing Spent',
+        areaLabel: 'Ad Spend & ROI',
+        title: 'Review Marketplace Ad Spend, Ad Sales & Monthly ROI Trends',
+        detail:
+          'Compare Blinkit, Flipkart, Meesho, Myntra & Snapdeal ad spend efficiency and catch MoM ROI dips early.',
+        metricBadge: 'Ad Spend & ROI',
+        to: '/marketing',
+      },
+      {
         id: 'dispatch-heatmap-check',
         severity: 'watch',
         weight: 25,
