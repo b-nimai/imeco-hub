@@ -22,10 +22,13 @@ const METRICS: { id: MatrixMetric; label: string; hint: string }[] = [
 
 function acosCellClass(acos: number | null): string {
   if (acos === null) return 'bg-muted/15 text-muted-foreground border-transparent';
-  if (acos <= 10) return 'bg-emerald-500/18 text-emerald-300 border-emerald-500/30';
-  if (acos <= 17) return 'bg-green-500/12 text-green-300 border-green-500/25';
-  if (acos <= 25) return 'bg-amber-500/12 text-amber-300 border-amber-500/25';
-  return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+  if (acos <= 10)
+    return 'bg-emerald-500/15 text-emerald-950 border-emerald-600/30 dark:bg-emerald-500/18 dark:text-emerald-300 dark:border-emerald-500/30';
+  if (acos <= 17)
+    return 'bg-green-500/15 text-green-950 border-green-600/30 dark:bg-green-500/12 dark:text-green-300 dark:border-green-500/25';
+  if (acos <= 25)
+    return 'bg-amber-500/15 text-amber-950 border-amber-600/35 dark:bg-amber-500/12 dark:text-amber-300 dark:border-amber-500/25';
+  return 'bg-rose-500/15 text-rose-950 border-rose-600/30 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30';
 }
 
 function amountCellStyle(value: number, maxVal: number, rgb: string) {

@@ -23,7 +23,7 @@ export function PlatformMixCard({
   onSelectPlatform: (name: string) => void;
 }) {
   return (
-    <div className="card-glass flex flex-col justify-between gap-3 rounded-xl p-4">
+    <div className="card-glass flex h-full flex-col justify-between gap-3 rounded-xl p-4">
       <div>
         <div className="flex items-center justify-between gap-2">
           <h2 className="eyebrow">Budget Share vs Sales Share</h2>
@@ -107,7 +107,7 @@ export function PlatformMixCard({
                   </div>
                   <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted/70">
                     <div
-                      className="h-full rounded-full bg-emerald-400/85 transition-all"
+                      className="h-full rounded-full bg-emerald-600/85 transition-all dark:bg-emerald-400/85"
                       style={{
                         width: `${Math.min(100, Math.max(2, p.salesSharePct))}%`,
                       }}
@@ -120,7 +120,10 @@ export function PlatformMixCard({
                     Spend <strong className="text-foreground">{fmtShare(p.spendSharePct)}</strong>
                   </span>
                   <span className="text-muted-foreground">
-                    Sales <strong className="text-emerald-400">{fmtShare(p.salesSharePct)}</strong>{' '}
+                    Sales{' '}
+                    <strong className="text-emerald-700 dark:text-emerald-400">
+                      {fmtShare(p.salesSharePct)}
+                    </strong>{' '}
                     · ACOS {fmtAcos(p.acos)}
                   </span>
                 </div>

@@ -26,7 +26,11 @@ import {
   platformBrand,
   roiTier,
 } from '@/dashboards/marketing/data/format';
-import type { MarketingInsight, ScopedMarketingView } from '@/dashboards/marketing/data/types';
+import type {
+  MarketingInsight,
+  PlatformSummary,
+  ScopedMarketingView,
+} from '@/dashboards/marketing/data/types';
 import {
   Table,
   TableBody,
@@ -41,11 +45,13 @@ type SortKey = 'spend_desc' | 'sales_desc' | 'roi_desc' | 'roi_asc' | 'acos_asc'
 
 export default function OverviewView({
   scoped,
+  allActivePlatforms,
   insights,
   onSelectMonth,
   onSelectPlatform,
 }: {
   scoped: ScopedMarketingView;
+  allActivePlatforms: PlatformSummary[];
   insights: MarketingInsight[];
   onSelectMonth: (monthKey: string) => void;
   onSelectPlatform: (name: string) => void;
@@ -87,7 +93,7 @@ export default function OverviewView({
         <div className="card-glass flex flex-col justify-between rounded-xl p-3.5">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-medium tracking-wider uppercase">Total Ads Spend</span>
-            <Wallet className="size-4 text-sky-400" />
+            <Wallet className="size-4 text-sky-600 dark:text-sky-400" />
           </div>
           <div
             className="mt-2 font-mono text-2xl font-bold text-foreground tabular-nums"
@@ -100,7 +106,9 @@ export default function OverviewView({
               <span
                 className={cn(
                   'font-mono font-semibold',
-                  scoped.spendMoMPct <= 0 ? 'text-emerald-400' : 'text-amber-400',
+                  scoped.spendMoMPct <= 0
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-amber-700 dark:text-amber-400',
                 )}
               >
                 {fmtDeltaPct(scoped.spendMoMPct)} vs prev mo
@@ -117,10 +125,10 @@ export default function OverviewView({
         <div className="card-glass flex flex-col justify-between rounded-xl p-3.5">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-medium tracking-wider uppercase">Total Ads Sales</span>
-            <IndianRupee className="size-4 text-emerald-400" />
+            <IndianRupee className="size-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div
-            className="mt-2 font-mono text-2xl font-bold text-emerald-400 tabular-nums"
+            className="mt-2 font-mono text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-400"
             title={fmtINRFull(scoped.totalSales)}
           >
             {fmtINR(scoped.totalSales)}
@@ -130,7 +138,9 @@ export default function OverviewView({
               <span
                 className={cn(
                   'font-mono font-semibold',
-                  scoped.salesMoMPct >= 0 ? 'text-emerald-400' : 'text-rose-400',
+                  scoped.salesMoMPct >= 0
+                    ? 'text-emerald-700 dark:text-emerald-400'
+                    : 'text-rose-700 dark:text-rose-400',
                 )}
               >
                 {fmtDeltaPct(scoped.salesMoMPct)} vs prev mo
@@ -147,7 +157,7 @@ export default function OverviewView({
         <div className="card-glass flex flex-col justify-between rounded-xl p-3.5">
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-medium tracking-wider uppercase">Blended ROI</span>
-            <TrendingUp className="size-4 text-amber-400" />
+            <TrendingUp className="size-4 text-amber-600 dark:text-amber-400" />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span
@@ -160,8 +170,8 @@ export default function OverviewView({
                 className={cn(
                   'rounded px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums',
                   scoped.roiMoMPct >= 0
-                    ? 'bg-emerald-500/15 text-emerald-400'
-                    : 'bg-rose-500/15 text-rose-400',
+                    ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-400'
+                    : 'bg-rose-500/15 text-rose-800 dark:text-rose-400',
                 )}
               >
                 {fmtDeltaPct(scoped.roiMoMPct)}
@@ -182,13 +192,13 @@ export default function OverviewView({
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-medium tracking-wider uppercase">Highest ROI</span>
-            <Award className="size-4 text-emerald-400" />
+            <Award className="size-4 text-emerald-600 dark:text-emerald-400" />
           </div>
           <div className="mt-2 truncate text-lg font-bold text-foreground">
             {scoped.topRoiPlatform?.name ?? '—'}
           </div>
           <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground tabular-nums">
-            <span className="font-mono font-semibold text-emerald-400">
+            <span className="font-mono font-semibold text-emerald-700 dark:text-emerald-400">
               {fmtRoi(scoped.topRoiPlatform?.roi)} ROI
             </span>
             <span>
@@ -207,13 +217,13 @@ export default function OverviewView({
         >
           <div className="flex items-center justify-between text-xs text-muted-foreground">
             <span className="font-medium tracking-wider uppercase">Top Spend Channel</span>
-            <Sparkles className="size-4 text-sky-400" />
+            <Sparkles className="size-4 text-sky-600 dark:text-sky-400" />
           </div>
           <div className="mt-2 truncate text-lg font-bold text-foreground">
             {scoped.topSpendPlatform?.name ?? '—'}
           </div>
           <div className="mt-1 flex items-center justify-between text-[11px] text-muted-foreground tabular-nums">
-            <span className="font-mono font-semibold text-sky-400">
+            <span className="font-mono font-semibold text-sky-700 dark:text-sky-400">
               {fmtINR(scoped.topSpendPlatform?.totalSpend)}
             </span>
             <span>
@@ -230,6 +240,9 @@ export default function OverviewView({
         <div className="xl:col-span-7">
           <MonthlyTrendChart
             months={scoped.months}
+            platforms={
+              scoped.platformFilter === 'all' ? allActivePlatforms : scoped.activePlatforms
+            }
             selectedMonthKey={scoped.monthKey}
             onSelectMonth={onSelectMonth}
             title={
@@ -261,16 +274,16 @@ export default function OverviewView({
                   : Info;
             const toneClasses =
               ins.tone === 'warning'
-                ? 'border-l-amber-400 bg-amber-500/[0.04]'
+                ? 'border-l-amber-500 bg-amber-500/[0.06] dark:border-l-amber-400 dark:bg-amber-500/[0.04]'
                 : ins.tone === 'positive'
-                  ? 'border-l-emerald-400 bg-emerald-500/[0.04]'
-                  : 'border-l-sky-400 bg-card/50';
+                  ? 'border-l-emerald-600 bg-emerald-500/[0.06] dark:border-l-emerald-400 dark:bg-emerald-500/[0.04]'
+                  : 'border-l-sky-600 bg-card/70 dark:border-l-sky-400 dark:bg-card/50';
             const badgeClasses =
               ins.tone === 'warning'
-                ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                ? 'border-amber-600/35 bg-amber-500/15 text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/15 dark:text-amber-300'
                 : ins.tone === 'positive'
-                  ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
-                  : 'border-sky-500/35 bg-sky-500/12 text-sky-300';
+                  ? 'border-emerald-600/35 bg-emerald-500/15 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300'
+                  : 'border-sky-600/35 bg-sky-500/12 text-sky-800 dark:border-sky-500/35 dark:bg-sky-500/12 dark:text-sky-300';
 
             const clickable = Boolean(ins.platform);
             const Wrapper = clickable ? 'button' : 'div';
@@ -291,10 +304,10 @@ export default function OverviewView({
                       className={cn(
                         'size-3.5 shrink-0',
                         ins.tone === 'warning'
-                          ? 'text-amber-400'
+                          ? 'text-amber-700 dark:text-amber-400'
                           : ins.tone === 'positive'
-                            ? 'text-emerald-400'
-                            : 'text-sky-400',
+                            ? 'text-emerald-700 dark:text-emerald-400'
+                            : 'text-sky-700 dark:text-sky-400',
                       )}
                     />
                     <span className="text-xs font-semibold text-foreground">{ins.title}</span>
@@ -430,7 +443,7 @@ export default function OverviewView({
                     </TableCell>
 
                     <TableCell
-                      className="text-right font-mono text-xs font-semibold text-emerald-400 tabular-nums"
+                      className="text-right font-mono text-xs font-semibold text-emerald-700 tabular-nums dark:text-emerald-400"
                       title={p.hasData ? fmtINRFull(p.totalSales) : undefined}
                     >
                       {p.hasData ? fmtINR(p.totalSales) : '—'}
@@ -468,7 +481,9 @@ export default function OverviewView({
                         <span
                           className={cn(
                             'font-semibold',
-                            p.roiMoMPct >= 0 ? 'text-emerald-400' : 'text-rose-400',
+                            p.roiMoMPct >= 0
+                              ? 'text-emerald-700 dark:text-emerald-400'
+                              : 'text-rose-700 dark:text-rose-400',
                           )}
                         >
                           {fmtDeltaPct(p.roiMoMPct)}

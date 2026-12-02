@@ -159,7 +159,7 @@ export function PlatformDrawer({
               <div className="text-[10px] font-semibold tracking-wider text-muted-foreground uppercase">
                 Total Ads Sales
               </div>
-              <div className="mt-1 font-mono text-lg font-bold text-emerald-400 tabular-nums">
+              <div className="mt-1 font-mono text-lg font-bold text-emerald-700 tabular-nums dark:text-emerald-400">
                 {fmtINR(platform.totalSales)}
               </div>
               <div className="text-[10px] text-muted-foreground tabular-nums">
@@ -252,7 +252,9 @@ export function PlatformDrawer({
                           {m.roiMoMPct !== null ? (
                             <span
                               className={
-                                m.roiMoMPct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                                m.roiMoMPct >= 0
+                                  ? 'text-emerald-700 dark:text-emerald-400'
+                                  : 'text-rose-700 dark:text-rose-400'
                               }
                             >
                               {fmtDeltaPct(m.roiMoMPct)}

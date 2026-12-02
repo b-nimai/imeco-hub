@@ -7,12 +7,12 @@ export interface PlatformBrand {
 }
 
 const BRAND_COLORS: Record<string, { color: string; fg: string }> = {
-  blinkit: { color: '#f8cb46', fg: '#111827' },
-  flipkart: { color: '#2874f0', fg: '#ffffff' },
+  blinkit: { color: '#eab308', fg: '#111827' },
+  flipkart: { color: '#3b82f6', fg: '#ffffff' },
   flipkartsupercoin: { color: '#60a5fa', fg: '#0f172a' },
   meesho: { color: '#f43397', fg: '#ffffff' },
-  myntra: { color: '#ff3f6c', fg: '#ffffff' },
-  snapdeal: { color: '#e40046', fg: '#ffffff' },
+  myntra: { color: '#a855f7', fg: '#ffffff' },
+  snapdeal: { color: '#ef4444', fg: '#ffffff' },
   amazonsc: { color: '#ff9900', fg: '#111827' },
   amazonvc: { color: '#f59e0b', fg: '#111827' },
   amazon: { color: '#ff9900', fg: '#111827' },
@@ -139,31 +139,39 @@ export function roiTier(roi: number | null): RoiTierStyle {
   if (roi >= 10) {
     return {
       label: 'Star (10x+)',
-      textClass: 'text-emerald-400',
-      badgeClass: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-400',
-      cellClass: 'bg-emerald-500/18 text-emerald-300 border-emerald-500/30',
+      textClass: 'text-emerald-700 dark:text-emerald-400',
+      badgeClass:
+        'border-emerald-600/35 bg-emerald-500/15 text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/15 dark:text-emerald-300',
+      cellClass:
+        'bg-emerald-500/15 text-emerald-950 border-emerald-600/30 dark:bg-emerald-500/18 dark:text-emerald-300 dark:border-emerald-500/30',
     };
   }
   if (roi >= 6) {
     return {
       label: 'Strong (6–10x)',
-      textClass: 'text-green-400',
-      badgeClass: 'border-green-500/35 bg-green-500/12 text-green-400',
-      cellClass: 'bg-green-500/12 text-green-300 border-green-500/25',
+      textClass: 'text-green-700 dark:text-green-400',
+      badgeClass:
+        'border-green-600/35 bg-green-500/15 text-green-800 dark:border-green-500/35 dark:bg-green-500/12 dark:text-green-300',
+      cellClass:
+        'bg-green-500/15 text-green-950 border-green-600/30 dark:bg-green-500/12 dark:text-green-300 dark:border-green-500/25',
     };
   }
   if (roi >= 4) {
     return {
       label: 'Moderate (4–6x)',
-      textClass: 'text-amber-400',
-      badgeClass: 'border-amber-500/35 bg-amber-500/12 text-amber-400',
-      cellClass: 'bg-amber-500/12 text-amber-300 border-amber-500/25',
+      textClass: 'text-amber-700 dark:text-amber-400',
+      badgeClass:
+        'border-amber-600/35 bg-amber-500/15 text-amber-900 dark:border-amber-500/35 dark:bg-amber-500/12 dark:text-amber-300',
+      cellClass:
+        'bg-amber-500/15 text-amber-950 border-amber-600/35 dark:bg-amber-500/12 dark:text-amber-300 dark:border-amber-500/25',
     };
   }
   return {
     label: 'Watch (<4x)',
-    textClass: 'text-rose-400',
-    badgeClass: 'border-rose-500/40 bg-rose-500/15 text-rose-400',
-    cellClass: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+    textClass: 'text-rose-700 dark:text-rose-400',
+    badgeClass:
+      'border-rose-600/35 bg-rose-500/15 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/15 dark:text-rose-300',
+    cellClass:
+      'bg-rose-500/15 text-rose-950 border-rose-600/30 dark:bg-rose-500/15 dark:text-rose-300 dark:border-rose-500/30',
   };
 }

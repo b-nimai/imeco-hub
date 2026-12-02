@@ -123,8 +123,8 @@ export default function MarketingPage() {
             className={cn(
               'inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-xs',
               error
-                ? 'border-rose-500/40 bg-rose-500/10 text-rose-300'
-                : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300',
+                ? 'border-rose-600/35 bg-rose-500/12 text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-300'
+                : 'border-emerald-600/35 bg-emerald-500/12 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/10 dark:text-emerald-300',
             )}
             title={
               fetchedAt
@@ -136,7 +136,7 @@ export default function MarketingPage() {
               className={cn(
                 'size-2 rounded-full',
                 syncing && 'animate-pulse',
-                error ? 'bg-rose-400' : 'bg-emerald-400',
+                error ? 'bg-rose-600 dark:bg-rose-400' : 'bg-emerald-600 dark:bg-emerald-400',
               )}
             />
             <span className="font-mono text-[11px] tabular-nums">
@@ -252,16 +252,16 @@ export default function MarketingPage() {
       ) : (
         <>
           {error && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-600/35 bg-amber-500/12 px-3.5 py-2 text-xs text-amber-900 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-200">
               <span className="inline-flex items-center gap-1.5">
-                <AlertTriangle className="size-4 text-amber-400" />
+                <AlertTriangle className="size-4 text-amber-700 dark:text-amber-400" />
                 Live sync failed ({error}) — showing cached data from{' '}
                 {fetchedAt ? new Date(fetchedAt).toLocaleString('en-IN') : 'earlier'}.
               </span>
               <button
                 type="button"
                 onClick={refresh}
-                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-amber-500/40 px-2.5 font-medium hover:bg-amber-500/10"
+                className="inline-flex h-7 items-center gap-1.5 rounded-md border border-amber-600/35 px-2.5 font-medium hover:bg-amber-500/15 dark:border-amber-500/40 dark:hover:bg-amber-500/10"
               >
                 <RefreshCw className="size-3.5" />
                 Retry
@@ -274,6 +274,7 @@ export default function MarketingPage() {
               {tab === 'overview' && (
                 <OverviewView
                   scoped={scoped}
+                  allActivePlatforms={data.activePlatforms}
                   insights={data.insights}
                   onSelectMonth={handleToggleMonth}
                   onSelectPlatform={setDrawerPlatformName}
