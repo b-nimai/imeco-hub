@@ -212,16 +212,20 @@ export function parseSheet(rows, meta) {
     }
   }
 
-  // Merge Meesho + Meesho B2B into one combined card (sum daily arrays element-wise)
-  const meesho = channels.find(c => c.name.toLowerCase() === 'meesho');
-  const meeshob2b = channels.find(c => c.name.toLowerCase() === 'meesho b2b');
-  if (meesho && meeshob2b) {
+  // Merge all Meesho variants (Meesho, Meesho B2B, Meesho (incl. B2B), etc.) into one
+  // combined channel (sum daily arrays element-wise). Rename even when only one variant
+  // exists in a month so month-over-month comparison and ALL TIME aggregation match by name.
+  const meeshoChannels = channels.filter(c => c.name.toLowerCase().startsWith('meesho'));
+  if (meeshoChannels.length > 0) {
+    const [meesho, ...rest] = meeshoChannels;
     meesho.name = 'Meesho (incl. B2B)';
-    meesho.target += meeshob2b.target;
-    meesho.actual += meeshob2b.actual;
+    for (const other of rest) {
+      meesho.target += other.target;
+      meesho.actual += other.actual;
+      meesho.daily = meesho.daily.map((v, i) => v + (other.daily[i] || 0));
+      channels.splice(channels.indexOf(other), 1);
+    }
     meesho.pct = meesho.target > 0 ? Math.round((meesho.actual / meesho.target) * 100) : 0;
-    meesho.daily = meesho.daily.map((v, i) => v + (meeshob2b.daily[i] || 0));
-    channels.splice(channels.indexOf(meeshob2b), 1);
   }
 
   // Merge all Myntra variants (Myntra, Myntra PPMP, Myntra SJIT, Myntra (incl. SJIT), etc.)
